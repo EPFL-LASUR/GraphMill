@@ -435,7 +435,7 @@ requires-dist = [
     { name = "dataclasses", specifier = ">=0.8" },
     { name = "datetime", specifier = ">=6.0" },
     { name = "geopy", specifier = ">=2.5.0" },
-    { name = "gtfsmith", git = "https://github.com/EPFL-LASUR/GTFSmith?rev=v0.3.1" },
+    { name = "gtfsmith", git = "https://github.com/EPFL-LASUR/GTFSmith?rev=v0.3.2" },
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "osmium", specifier = ">=4.3.1" },
     { name = "pandas", specifier = ">=3.1.1" },
@@ -452,8 +452,8 @@ dev = [{ name = "pytest", specifier = ">=9.2.0" }]
 
 [[package]]
 name = "gtfsmith"
-version = "0.3.1"
-source = { git = "https://github.com/EPFL-LASUR/GTFSmith?rev=v0.3.1#a586e14ee306cf29123ca9bacd6cfb50f4065790" }
+version = "0.3.2"
+source = { git = "https://github.com/EPFL-LASUR/GTFSmith?rev=v0.3.2#57b788e38b5d9348561df97e4282c561c4b4299f" }
 dependencies = [
     { name = "geopandas" },
     { name = "geopy" },
