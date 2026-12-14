@@ -44,9 +44,11 @@ Each GTFS feed is configured in its own `[gtfs.<name>]` section.
 
 ```toml
 # Swiss timetable: the latest ZIP of the current year's dataset is discovered
-# automatically on opentransportdata.swiss.
+# automatically on opentransportdata.swiss. Set `dataset` to pick another
+# timetable year by its CKAN slug, e.g. "timetable-2027-gtfs2020".
 [gtfs.switzerland]
 provider = "opentransportdata_ckan"
+# dataset = "timetable-2027-gtfs2020"
 output_filename = "switzerland.gtfs.zip"
 shapes_network = "switzerland"
 
