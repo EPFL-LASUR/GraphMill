@@ -64,18 +64,24 @@ def package_show(slug: str) -> dict:
 
     return payload["result"]
 
-def discover_current_dataset(today: date | None = None) -> Dataset:
+def discover_current_dataset(today: date | None = None, slug: str | None = None) -> Dataset:
     today = today or date.today()
 
-    # The Swiss timetable dataset is named fahrplan-YYYY-gtfs2020.
-    slug = f"fahrplan-{today.year}-gtfs2020"
+    # Default: the current year's dataset, named fahrplan-YYYY-gtfs2020. Other
+    # years may use a different slug (e.g. timetable-2027-gtfs2020): pass it.
+    slug = slug or f"fahrplan-{today.year}-gtfs2020"
 
     package = package_show(slug)
 
     temporal = package.get("temporal_coverage")
 
+    temporals = package.get("temporals")
+
     if temporal:
         start, end = _parse_temporal_coverage(temporal)
+    elif temporals:
+        start = date.fromisoformat(temporals[0]["start_date"][:10])
+        end = date.fromisoformat(temporals[0]["end_date"][:10])
     else:
         # If CKAN doesn't provide temporal coverage, don't reject
         # an otherwise valid current-year dataset.
@@ -187,7 +193,7 @@ def _provider_opentransportdata_ckan(
 ) -> Path:
     """Discover and download the latest matching feed from opentransportdata.swiss's CKAN catalogue."""
 
-    dataset = discover_current_dataset()
+    dataset = discover_current_dataset(slug=feed.options.get("dataset"))
     resource = find_latest_resource(dataset)
 
     resource_name = _localized_value(resource["name"])

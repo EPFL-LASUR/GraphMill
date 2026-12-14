@@ -218,6 +218,18 @@ class TestDiscoverCurrentDataset:
         g.discover_current_dataset()
         assert requested == [f"fahrplan-{date.today().year}-gtfs2020"]
 
+    def test_explicit_slug_and_temporals(self, monkeypatch):
+        requested = []
+
+        def fake_show(slug):
+            requested.append(slug)
+            return {"temporals": [{"start_date": "2026-12-13T00:00:00", "end_date": "2027-12-11T00:00:00"}]}
+
+        monkeypatch.setattr(g, "package_show", fake_show)
+        ds = g.discover_current_dataset(slug="timetable-2027-gtfs2020")
+        assert requested == ["timetable-2027-gtfs2020"]
+        assert (ds.temporal_start, ds.temporal_end) == (date(2026, 12, 13), date(2027, 12, 11))
+
     def test_missing_temporal_coverage_falls_back_to_calendar_year(self, monkeypatch):
         monkeypatch.setattr(g, "package_show", lambda slug: {"title": "TT", "resources": []})
         ds = g.discover_current_dataset(today=date(2027, 3, 1))
@@ -407,7 +419,7 @@ class TestCkanProvider:
             zip_resource("feed 2026-01-01", url="https://e/old.zip"),
             zip_resource("feed 2026-10-28", url="https://e/new.zip"),
         ]
-        monkeypatch.setattr(g, "discover_current_dataset", lambda: make_dataset(resources))
+        monkeypatch.setattr(g, "discover_current_dataset", lambda slug=None: make_dataset(resources))
         calls = []
         monkeypatch.setattr(g, "_download", lambda url, dest: calls.append((url, dest)))
         return calls

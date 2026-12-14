@@ -5,6 +5,7 @@ countries = ["switzerland", "france", "germany", "italy", "liechtenstein", "aust
 provider = "opentransportdata_ckan"
 publisher = "opentransportdata.swiss"
 dataset_search_query = "GTFS2020"
+dataset = "timetable-2027-gtfs2020"
 output_filename = "switzerland.gtfs.zip"
 shapes_network = "switzerland"
 
